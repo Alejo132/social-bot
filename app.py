@@ -847,6 +847,12 @@ def generar_imagen_proxy():
         return Response(str(e), status=500)
 
 
+@app.route("/health")
+def health():
+    return {"status": "ok"}, 200
+
+
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(host="0.0.0.0", port=5003, debug=True)
